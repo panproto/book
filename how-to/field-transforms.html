@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-9f6d3160.js";
+            window.path_to_searchindex_js = "../searchindex-bd97cf9d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-e2e60fce.js"></script>
@@ -213,7 +213,7 @@ const { view, complement } = lens.getJson(
 );
 const restored = lens.putJson(view, complement, 'record:body');
 </code></pre>
-<p><code>apply_expr</code> evaluates its expression with the named field bound in the expression environment. An inverse is required only when edits must propagate backward through the transform. Declare <code>coercion: 'iso'</code> only when the forward and inverse expressions round-trip for every accepted value.</p>
+<p><code>apply_expr</code> evaluates its expression with the named field bound in the expression environment. An inverse is required only when edits must propagate backward through the transform: without one, <code>put</code> restores the original value as long as the view still shows the transformed one, and refuses an edit of it. Declare <code>coercion: 'iso'</code> only when the forward and inverse expressions round-trip for every accepted value.</p>
 <h2 id="compute-a-field-from-its-parent-record"><a class="header" href="#compute-a-field-from-its-parent-record">Compute a field from its parent record</a></h2>
 <p><code>compute_field</code> evaluates an expression over the scalar fields in the parent fiber and writes the result under <code>target</code>:</p>
 <pre><code class="language-ts">const document = {
